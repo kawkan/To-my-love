@@ -548,6 +548,219 @@ a {
   font-size: 17px;
 }
 
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(67, 43, 55, 0.68);
+  backdrop-filter: blur(7px);
+}
+
+.letter-modal {
+  position: relative;
+  width: min(820px, 94vw);
+  max-height: min(92vh, 880px);
+  overflow-y: auto;
+  padding: clamp(26px, 4vw, 54px);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 34px;
+  background:
+    radial-gradient(circle at 18% 34%, rgba(255, 255, 255, 0.88) 0 34px, transparent 35px),
+    radial-gradient(circle at 82% 38%, rgba(255, 255, 255, 0.84) 0 42px, transparent 43px),
+    radial-gradient(circle at 50% 15%, rgba(255, 255, 255, 0.86), transparent 35%),
+    linear-gradient(180deg, #ffddea, #ffc0d7);
+  box-shadow: 0 0 26px rgba(255, 255, 255, 0.9), 0 28px 80px rgba(113, 37, 70, 0.36);
+  text-align: center;
+}
+
+.letter-modal::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.96) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 105, 151, 0.28) 0 2px, transparent 3px);
+  background-position: 30px 74px, 100px 150px;
+  background-size: 95px 90px, 160px 140px;
+  border-radius: inherit;
+  opacity: 0.8;
+}
+
+.letter-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  color: #f05d92;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 10px 26px rgba(193, 57, 111, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.84);
+  cursor: pointer;
+}
+
+.letter-header,
+.letter-envelope,
+.letter-paper,
+.letter-signature,
+.letter-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.letter-header h3 {
+  margin: 0;
+  color: #f05d92;
+  font-family: 'Itim', 'Sarabun', sans-serif;
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.1;
+  text-shadow: 0 4px 0 rgba(255, 255, 255, 0.78);
+}
+
+.letter-header p {
+  margin: 12px 0 22px;
+  color: #87425a;
+  font-size: clamp(17px, 2vw, 22px);
+  font-weight: 600;
+}
+
+.letter-envelope {
+  display: grid;
+  place-items: center;
+  width: 166px;
+  height: 106px;
+  margin: 0 auto -16px;
+  border: 1px solid white;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 194, 213, 0.72));
+  box-shadow: 0 14px 26px rgba(194, 60, 112, 0.16);
+}
+
+.letter-envelope span {
+  display: grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  color: white;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ff94ba, #ef4c86);
+  box-shadow: 0 8px 18px rgba(205, 53, 111, 0.24), inset 0 2px 0 rgba(255, 255, 255, 0.65);
+  font-size: 40px;
+}
+
+.letter-paper {
+  padding: clamp(28px, 4vw, 46px);
+  border: 2px dashed #ffa8c3;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 16px 42px rgba(195, 62, 112, 0.14);
+}
+
+.letter-paper p {
+  margin: 0;
+  color: #72334a;
+  font-size: clamp(18px, 2.1vw, 25px);
+  font-weight: 700;
+  line-height: 1.75;
+}
+
+.letter-paper i {
+  display: block;
+  width: 70%;
+  margin: 12px auto;
+  color: #ff6e9e;
+  font-style: normal;
+  border-bottom: 1px solid rgba(255, 136, 177, 0.55);
+  line-height: 0.35;
+}
+
+.letter-paper strong {
+  display: block;
+  margin-top: 22px;
+  color: #713048;
+  font-size: clamp(28px, 3.6vw, 42px);
+}
+
+.letter-signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 24px auto 20px;
+  color: #ef6092;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.letter-signature p {
+  margin: 0;
+}
+
+.letter-signature span {
+  width: min(140px, 25vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f586ad, transparent);
+}
+
+.letter-actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.reread-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 34px;
+  color: #f05d92;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 20px rgba(213, 61, 116, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.letter-sparkle {
+  position: absolute;
+  z-index: 1;
+  color: #ff6b9d;
+  filter: drop-shadow(0 6px 10px rgba(194, 60, 112, 0.2));
+  animation: floaty 4s ease-in-out infinite;
+}
+
+.sparkle-one {
+  top: 112px;
+  left: 20%;
+  font-size: 30px;
+}
+
+.sparkle-two {
+  top: 170px;
+  right: 24%;
+  font-size: 34px;
+  animation-delay: 0.8s;
+}
+
+.sparkle-three {
+  top: 210px;
+  left: 31%;
+  font-size: 26px;
+  animation-delay: 1.2s;
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -666,5 +879,71 @@ a {
 
   .image-placeholder.compact {
     width: 104px;
+  }
+
+  .letter-overlay {
+    padding: 14px;
+  }
+
+  .letter-modal {
+    border-radius: 24px;
+    padding: 22px 18px;
+  }
+
+  .letter-close {
+    top: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .letter-envelope {
+    width: 132px;
+    height: 88px;
+    margin-bottom: -10px;
+  }
+
+  .letter-envelope span {
+    width: 58px;
+    height: 58px;
+    font-size: 31px;
+  }
+
+  .letter-header h3 {
+    font-size: 34px;
+  }
+
+  .letter-header p {
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+
+  .letter-paper {
+    padding: 24px 18px;
+  }
+
+  .letter-paper p {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .letter-paper i {
+    margin: 9px auto;
+  }
+
+  .letter-paper strong {
+    margin-top: 15px;
+    font-size: 26px;
+  }
+
+  .letter-signature {
+    margin: 16px auto 14px;
+    font-size: 18px;
+  }
+
+  .letter-actions .open-heart,
+  .reread-button {
+    width: 100%;
+    min-height: 54px;
   }
 }

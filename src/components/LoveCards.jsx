@@ -1,4 +1,5 @@
-import { Heart } from 'lucide-react';
+import { Heart, RefreshCw, X } from 'lucide-react';
+import { useState } from 'react';
 import { cards, memories, reasons } from '../data/loveContent.js';
 import { ImagePlaceholder } from './ImagePlaceholder.jsx';
 
@@ -24,7 +25,11 @@ function MemoriesCard() {
         <div className="timeline-row" key={memory.text}>
           <span className="timeline-dot">❤</span>
           <ImagePlaceholder compact src={memory.image} alt={memory.text} />
-          <p>{memory.text}<br /><span>❤</span></p>
+          <p>
+            {memory.text}
+            <br />
+            <span>❤</span>
+          </p>
         </div>
       ))}
     </div>
@@ -44,18 +49,76 @@ function MessageCard() {
   );
 }
 
-function EnvelopeCard() {
+function LoveLetterModal({ onClose }) {
   return (
-    <div className="envelope-wrap">
-      <div className="envelope">
-        <span className="seal">❤</span>
-      </div>
-      <p>มีบางอย่างที่อยากบอกเธอจากใจของผมจริงๆ</p>
-      <button className="open-heart" type="button">
-        กดเพื่อดูความในใจ
-        <Heart size={20} fill="white" />
-      </button>
+    <div className="letter-overlay" role="presentation" onClick={onClose}>
+      <section
+        className="letter-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="letter-title"
+        onClick={(event) => event.stopPropagation()}
+      >
+        <button className="letter-close" type="button" aria-label="ปิดข้อความ" onClick={onClose}>
+          <X size={34} />
+        </button>
+        <span className="letter-sparkle sparkle-one">❤</span>
+        <span className="letter-sparkle sparkle-two">❤</span>
+        <span className="letter-sparkle sparkle-three">❤</span>
+        <header className="letter-header">
+          <h3 id="letter-title">ข้อความในใจของผม</h3>
+          <p>ข้อความนี้มีไว้สำหรับเธอคนเดียว</p>
+        </header>
+        <div className="letter-envelope">
+          <span>❤</span>
+        </div>
+        <div className="letter-paper">
+          <p>ขอบคุณที่เข้ามาเป็นส่วนที่ดีที่สุดในชีวิตของผม</p>
+          <i>❤</i>
+          <p>ตั้งแต่วันที่มีเธอ ทุกวันของผมก็เต็มไปด้วยรอยยิ้มและความสุข</p>
+          <i>❤</i>
+          <p>เธอคือคนสำคัญที่ทำให้หัวใจของผมอบอุ่นเสมอ</p>
+          <i>❤</i>
+          <p>ไม่ว่าจะผ่านไปนานแค่ไหน ผมก็ยังอยากมีเธออยู่ตรงนี้ทุกวัน</p>
+          <strong>รักเธอนะ 💗</strong>
+        </div>
+        <div className="letter-signature">
+          <span />
+          <p>จากใจของผม</p>
+          <span />
+        </div>
+        <div className="letter-actions">
+          <button className="open-heart" type="button" onClick={onClose}>
+            <Heart size={20} fill="white" />
+            ปิดข้อความ
+          </button>
+          <button className="reread-button" type="button">
+            <RefreshCw size={20} />
+            อ่านข้อความอีกครั้ง
+          </button>
+        </div>
+      </section>
     </div>
+  );
+}
+
+function EnvelopeCard() {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <div className="envelope-wrap">
+        <div className="envelope">
+          <span className="seal">❤</span>
+        </div>
+        <p>มีบางอย่างที่อยากบอกเธอจากใจของผมจริงๆ</p>
+        <button className="open-heart" type="button" onClick={() => setIsOpen(true)}>
+          กดเพื่อดูความในใจ
+          <Heart size={20} fill="white" />
+        </button>
+      </div>
+      {isOpen ? <LoveLetterModal onClose={() => setIsOpen(false)} /> : null}
+    </>
   );
 }
 
